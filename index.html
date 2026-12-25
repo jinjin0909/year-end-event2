@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>연말감사이벤트</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbf5ef; --surface: #fffaf5; --panel: #ffffff;
+      --ink: #2d211b; --ink2: #3a2e28; --ink3: #5c493e; --muted: #8a7568;
+      --line: #efe3d6; --line2: #e3d3c3;
+      --chip: #e0f2fe; --chip-ink: #0369a1; --accent: #0284c7; --accent-line: #38bdf8;
+      --back-a: #ffffff; --back-b: #e0f2fe; --back-ink: #0c4a6e;
+      --banner-bg: #f0f9ff; --banner-line: #bae6fd; --banner-ink: #0369a1;
+      --toast-bg: #2d211b; --toast-ink: #ffffff;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #1b1512; --surface: #231b17; --panel: #2a211c;
+        --ink: #f6ece4; --ink2: #eadfd6; --ink3: #cdbcae; --muted: #b09d90;
+        --line: #3a2e28; --line2: #4a3b33;
+        --chip: #0c4a6e; --chip-ink: #bae6fd; --accent: #38bdf8; --accent-line: #38bdf8;
+        --back-a: #22303a; --back-b: #0c4a6e; --back-ink: #e0f2fe;
+        --banner-bg: #0c2a3d; --banner-line: #0c4a6e; --banner-ink: #bae6fd;
+        --toast-bg: #f6ece4; --toast-ink: #2d211b;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1b1512; --surface: #231b17; --panel: #2a211c;
+      --ink: #f6ece4; --ink2: #eadfd6; --ink3: #cdbcae; --muted: #b09d90;
+      --line: #3a2e28; --line2: #4a3b33;
+      --chip: #0c4a6e; --chip-ink: #bae6fd; --accent: #38bdf8; --accent-line: #38bdf8;
+      --back-a: #22303a; --back-b: #0c4a6e; --back-ink: #e0f2fe;
+      --banner-bg: #0c2a3d; --banner-line: #0c4a6e; --banner-ink: #bae6fd;
+      --toast-bg: #f6ece4; --toast-ink: #2d211b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body { margin: 0; font-family: 'Noto Sans KR', 'Inter', -apple-system, 'Malgun Gothic', sans-serif; background: var(--bg); color: var(--ink2); overflow-x: hidden; }
+    .shell { background: var(--bg); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    .top { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .foot { background: var(--panel); border-top: 1px solid var(--line); }
+    .chip { background: var(--chip); color: var(--chip-ink); }
+    .accent { color: var(--accent); }
+    .title { color: var(--ink); }
+    .muted { color: var(--muted); }
+    .ink3 { color: var(--ink3); }
+    .ghost-btn { background: var(--panel); border: 1px solid var(--line2); color: var(--ink2); }
+    .copy-btn { background: var(--banner-bg); border: 1px solid var(--banner-line); color: var(--banner-ink); }
+    .banner { background: var(--banner-bg); border: 1px solid var(--banner-line); color: var(--banner-ink); }
+    .starburst-badge { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 8px 16px rgba(245,158,11,.25)); }
+    .card-scene { perspective: 1100px; width: 100%; aspect-ratio: 3 / 4.55; cursor: pointer; user-select: none; border-radius: 18px; }
+    .card-scene:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .68s cubic-bezier(.22,1,.36,1); border-radius: 18px; }
+    .card-scene.is-flipped .card-inner { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; overflow: hidden; border: 2px solid var(--accent-line); box-shadow: 0 12px 24px rgba(2,132,199,.2); }
+
+    /* 포토카드 스타일 앞면 /
+    .card-front {
+      background: #141110;
+      padding: 6px 6px 26px; / 폴라로이드/포토카드 여백 /
+      display: flex;
+      flex-direction: column;
+    }
+    .card-front img {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%; / 머리·얼굴이 덜 잘리게 */
+      border-radius: 12px;
+      display: block;
+    }
+    .pc-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f6ece4;
+      background: rgba(20, 17, 16, 0.92);
+    }
+
+    .card-back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--back-a) 0%, var(--back-b) 100%); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 8px; color: var(--back-ink); }
+    .card-scene.is-locked { opacity: .45; filter: grayscale(.6); cursor: not-allowed; }
+    #toast { bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); background: var(--toast-bg); color: var(--toast-ink); }
+    .toast-enter { opacity: 1; transform: translate(-50%, 0); }
+    .toast-exit { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .card-inner { transition-duration: .01s; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+  <main class="shell w-full max-w-[460px] min-h-screen flex flex-col justify-between relative">
+    <header class="top w-full pt-7 pb-4 px-5 text-center rounded-b-3xl">
+      <div class="chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2.5">
+        <span>2026 SPECIAL</span><span>·</span><span>TOUCH EVENT</span>
+      </div>
+      <h1 class="title text-2xl sm:text-[28px] font-extrabold tracking-tight">연말감사이벤트</h1>
+      <p class="mt-2 text-sm sm:text-[15px] font-bold">엄마와 이삐의 연말 행사</p>
+      <p class="muted mt-1 text-xs">카드를 손으로 터치해서 뒤집어 보세요 (1장만 선택 가능)</p>
+    </header>
+
+    <section class="flex-1 flex flex-col items-center justify-center px-4 py-6">
+      <div class="starburst-badge mb-5" aria-label="꽝없음">
+        <svg viewBox="0 0 140 140" class="w-full h-full" aria-hidden="true">
+          <polygon fill="#fcd34d" stroke="#f59e0b" stroke-width="2"
+            points="70,2 82,18 102,10 106,30 127,33 122,53 138,66 124,81 132,101 112,106 110,127 90,121 77,138 63,124 43,132 38,112 17,110 23,90 6,77 20,63 12,43 32,38 34,17 54,23" />
+        </svg>
+        <span class="absolute inset-0 flex items-center justify-center font-extrabold text-xl text-[#3a2416]">꽝없음</span>
+      </div>
+
+      <div id="cardGrid" class="w-full grid grid-cols-3 gap-2.5">
+        <div class="card-scene" data-reward="엄마와 선지국" role="button" tabindex="0" aria-label="카드 1">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img src="./card1.jpg" alt="카드 1" />
+              <span class="pc-caption">PHOTO 01</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="chip text-[10px] font-extrabold px-2 py-0.5 rounded-full">CARD 01</span>
+              <div class="text-center px-1"><div class="text-2xl mb-1.5">🍲</div><p class="text-[13px] font-extrabold leading-snug">엄마와 선지국</p></div>
+              <span class="accent text-[10px] font-bold">당첨 완료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-scene" data-reward="엄마와 재첩국" role="button" tabindex="0" aria-label="카드 2">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img src="./card2.jpg" alt="카드 2" />
+              <span class="pc-caption">PHOTO 02</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="chip text-[10px] font-extrabold px-2 py-0.5 rounded-full">CARD 02</span>
+              <div class="text-center px-1"><div class="text-2xl mb-1.5">🥣</div><p class="text-[13px] font-extrabold leading-snug">엄마와 재첩국</p></div>
+              <span class="accent text-[10px] font-bold">당첨 완료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-scene" data-reward="엄마와 다이닝 숲" role="button" tabindex="0" aria-label="카드 3">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <img src="./card3.jpg" alt="카드 3" />
+              <span class="pc-caption">PHOTO 03</span>
+            </div>
+            <div class="card-face card-back">
+              <span class="chip text-[10px] font-extrabold px-2 py-0.5 rounded-full">CARD 03</span>
+              <div class="text-center px-1"><div class="text-2xl mb-1.5">🍽️</div><p class="text-[13px] font-extrabold leading-snug">엄마와 다이닝 숲</p></div>
+              <span class="accent text-[10px] font-bold">당첨 완료</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 w-full flex items-center justify-between px-1">
+        <p id="statusText" class="ink3 text-xs sm:text-sm font-semibold">뒤집은 카드: <span class="accent font-extrabold">0</span> / 3 (1장만 선택 가능)</p>
+        <button id="resetBtn" type="button" class="ghost-btn text-xs font-bold px-3 py-1.5 rounded-full">다시 뒤집기</button>
+      </div>
+    </section>
+
+    <footer class="foot w-full p-4 rounded-t-3xl space-y-2.5">
+      <div id="completeBanner" class="banner hidden text-center text-xs font-bold py-2 px-3 rounded-xl"></div>
+      <div class="flex gap-2">
+        <button id="kakaoShareBtn" type="button" class="flex-1 py-3.5 px-4 rounded-2xl bg-[#FEE500] text-[#191919] font-extrabold text-sm">카톡 공유</button>
+        <button id="shareBtn" type="button" class="flex-1 py-3.5 px-4 rounded-2xl bg-sky-600 text-white font-extrabold text-sm">링크 공유</button>
+        <button id="copyBtn" type="button" class="copy-btn py-3.5 px-4 rounded-2xl font-bold text-sm">복사</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 toast-exit"></div>
+  </main>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.card-scene'));
+      const statusText = document.getElementById('statusText');
+      const completeBanner = document.getElementById('completeBanner');
+      const toast = document.getElementById('toast');
+      let hasPicked = false, pickedReward = '', toastTimer = null;
+      const status = (n) => '뒤집은 카드: <span class="accent font-extrabold">' + n + '</span> / 3 (1장만 선택 가능)';
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('toast-exit'); toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.classList.remove('toast-enter'); toast.classList.add('toast-exit'); }, 2200);
+      }
+
+      function pickCard(selected) {
+        if (hasPicked) return showToast('이미 1장을 선택했어요! 다시 뒤집기를 눌러주세요.');
+        hasPicked = true;
+        pickedReward = selected.dataset.reward || '혜택';
+        cards.forEach((c) => c === selected ? c.classList.add('is-flipped') : c.classList.add('is-locked'));
+        statusText.innerHTML = status(1);
+        completeBanner.textContent = '\u201C' + pickedReward + '\u201D 당첨!';
+        completeBanner.classList.remove('hidden');
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => pickCard(card));
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCard(card); } });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        hasPicked = false; pickedReward = '';
+        cards.forEach((c) => c.classList.remove('is-flipped', 'is-locked'));
+        statusText.innerHTML = status(0);
+        completeBanner.classList.add('hidden');
+      });
+
+      async function copyText(text, okMsg) {
+        try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+        catch (e) { showToast('주소를 길게 눌러 복사해 주세요.'); }
+      }
+
+      document.getElementById('copyBtn').addEventListener('click', () => copyText(window.location.href, '링크가 복사되었어요!'));
+      document.getElementById('shareBtn').addEventListener('click', async () => {
+        if (navigator.share) {
+          try { await navigator.share({ title: '연말감사이벤트', text: '엄마와 이삐의 연말 행사', url: window.location.href }); return; }
+          catch (e) { if (e && e.name === 'AbortError') return; }
+        }
+        copyText(window.location.href, '링크가 복사되었어요!');
+      });
+      document.getElementById('kakaoShareBtn').addEventListener('click', async () => {
+        const msg = '연말감사이벤트 · 엄마와 이삐의 연말 행사' + (pickedReward ? ' (' + pickedReward + ')' : '') + '\n' + window.location.href;
+        if (navigator.share) {
+          try { await navigator.share({ title: '연말감사이벤트', text: msg }); return; }
+          catch (e) { if (e && e.name === 'AbortError') return; }
+        }
+        copyText(msg, '카톡 공유 문구를 복사했어요!');
+      });
+    })();
+  </script>
+</body>
+</html>
